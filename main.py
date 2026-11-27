@@ -15,8 +15,8 @@ gc = gspread.service_account(filename="key.json")
 intents = discord.Intents.default()
 client = discord.Client(intents=intents)
 
-
-@tasks.loop(time=dt.time(hour=12, minute=50, tzinfo=time_zone))
+# Chạy mỗi ngày lúc 9:00 giờ VN
+@tasks.loop(time=dt.time(hour=9, minute=0, tzinfo=time_zone))
 async def remind():
     today = dt.datetime.now(time_zone).strftime("%Y-%m-%d")
     rows = gc.open(sheet_name).sheet1.get_all_values()[1:]  # bỏ dòng tiêu đề
