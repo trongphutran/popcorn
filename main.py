@@ -1,4 +1,4 @@
-import discord, gspread, datetime as dt
+import os, discord, gspread, datetime as dt
 from discord.ext import tasks
 from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
